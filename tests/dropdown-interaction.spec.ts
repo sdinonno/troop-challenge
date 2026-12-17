@@ -13,6 +13,11 @@ test.describe('Dropdown Interaction', () => {
         await expect(page).toHaveURL(`${urls.dropdown}`);
     })
 
+    test('Validate the available options and the default placeholder', async () => {
+        expect(await dropdownPage.getDropdownOptions()).toEqual(['Please select an option', ...options]);
+        await expect(dropdownPage.dropdown.locator('option:checked')).toBeDisabled();
+    })
+
     for(const opt of options) {
         test(`Validate I can select the ${opt}`, async ({ page }) => {
             await test.step('Given I see the dropdown', async () => {

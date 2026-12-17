@@ -13,11 +13,11 @@ test.beforeEach(async ({ page }) => {
 
 test.describe('Dynamic Content Handling', () => {
     test('Validate that the content change after a reload', async ({ page }) => {
-        let firstImages;
-        let firstParagraphs;
+        let firstImages: (string | null)[] = [];
+        let firstParagraphs: string[] = [];
 
         await test.step('Given I see the content', async () => {
-            await expect(dynamicContentPage.getImagesSource()).not.toBeNull();
+            await expect(dynamicContentPage.images).toHaveCount(3);
 
             firstImages = await dynamicContentPage.getImagesSource();
             firstParagraphs = await dynamicContentPage.getParagraphs();
@@ -38,20 +38,22 @@ test.describe('Dynamic Content Handling', () => {
     })
 
     test('Validate that some content become static using the link', async ({ page }) => {
-        let firstImages;
-        let firstParagraphs;
+        let firstImages: (string | null)[] = [];
+        let firstParagraphs: string[] = [];
         await test.step('Given I see the content', async () => {
-            await expect(dynamicContentPage.getImagesSource()).not.toBeNull();
+            await expect(dynamicContentPage.images).toHaveCount(3);
         })
         
         await test.step('And I click the link for the first time', async () => {
             await dynamicContentPage.clickLink();
+            await expect(page).toHaveURL(/with_content=static/);
             firstImages = await dynamicContentPage.getImagesSource();
             firstParagraphs = await dynamicContentPage.getParagraphs();
         })
         
         await test.step('When I click the link for the second time', async () => {
             await dynamicContentPage.clickLink();
+            await page.waitForLoadState();
         })
 
         await test.step('Then I see that some content does not change', async () => {
@@ -66,8 +68,8 @@ test.describe('Dynamic Content Handling', () => {
     })
 
     test(`Validate that some content become static append the params ${params}`, async ({ page }) => {
-        let firstImages;
-        let firstParagraphs;
+        let firstImages: (string | null)[] = [];
+        let firstParagraphs: string[] = [];
         await test.step(`Given I navigate to the url with the parameters "${params}"`, async () => {
             await dynamicContentPage.page.goto(`${urls.dynamicContent}${params}`);
             firstImages = await dynamicContentPage.getImagesSource();
