@@ -2,15 +2,12 @@ import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 import path from 'path';
 
-require('dotenv').config();
+// Load environment variables from .env.<ENV> (dev by default), then from .env.
+const envFile = `.env.${process.env.ENV || 'dev'}`;
+dotenv.config({ path: [path.resolve(__dirname, envFile), path.resolve(__dirname, '.env')], quiet: true });
 
-//Taking variables from .env
-const envFile = '.env.'+(process.env.ENV || 'dev');
-dotenv.config({path: path.resolve(__dirname, envFile)});
-
-if(!process.env.BASE_URL) {
-  throw new Error('BASE_URL is not defined. Please, verify ${envFile} exists and has a value.');
-}
+// The application under test is public, so it is a safe default when no .env file exists (e.g. CI).
+const baseURL = process.env.BASE_URL || 'https://the-internet.herokuapp.com';
 
 export default defineConfig({
   testDir: './tests',
@@ -23,10 +20,10 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 2 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: process.env.CI ? [['github'], ['html']] : 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    baseURL: process.env.BASE_URL,
+    baseURL,
     headless: true,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
