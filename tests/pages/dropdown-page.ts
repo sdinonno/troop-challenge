@@ -1,4 +1,4 @@
-import { type Locator, type Page, expect } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 
 class DropdownPage {
     readonly page: Page;
@@ -17,7 +17,7 @@ class DropdownPage {
     }
 
     async selectOptionByText(option: string) {
-        const optionElement = await this.dropdown.locator('option', { hasText: option });
+        const optionElement = this.dropdown.locator('option', { hasText: option });
         const value = await optionElement.getAttribute('value');
 
         if (!value) {
@@ -31,8 +31,7 @@ class DropdownPage {
     }
 
     async getSelectedOption() {
-        const selected = await this.dropdown.locator('option[selected]').textContent();
-        console.log('SELECTED:' + selected)
+        const selected = await this.dropdown.locator('option:checked').textContent();
         return selected?.trim() || '';
     }
 }

@@ -1,23 +1,55 @@
 # Troop Challenge
-This project was originally developed as part of a recruitment process for Troop. Although the process has ended, I still use this project for practice and to experiment with new ideas.
 
-## How to run the tests?
-### From command line
-````shell
-npx playwright test
-````
+[![Playwright Tests](https://github.com/sdinonno/troop-challenge/actions/workflows/playwright.yml/badge.svg)](https://github.com/sdinonno/troop-challenge/actions/workflows/playwright.yml)
 
-## Report
-To open the HTML report you should execute:
-````shell
-npx playwright show-report
-````
+UI test automation with **Playwright** and **TypeScript** against [The Internet](https://the-internet.herokuapp.com).
 
-## Contributing
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement". Thanks!
-````text
-1. Fork the Project
-2. Create your Feature Branch (git checkout -b feature/AmazingFeature)
-3. Commit your Changes (git commit -m 'Add some AmazingFeature')
-4. Push to the Branch (git push origin feature/AmazingFeature)
-5. Open a Pull Request
+This project was originally developed as part of a recruitment process for Troop. Although the process has ended, I still use it to practice and experiment with new ideas. See the [original challenge](tests/utils/challenge.md).
+
+## What it covers
+
+| Feature | Scenarios |
+|---|---|
+| Form authentication | Valid login, wrong and empty credentials |
+| Dynamic content | Content changes on reload, static content through the link and the query parameter |
+| Dropdown | Available options, default placeholder, selecting and switching options |
+
+Tests run on Chromium, Firefox and WebKit.
+
+## Project structure
+
+```
+tests/*.spec.ts   Test cases written as Given / When / Then steps
+tests/pages/      Page Object Model
+tests/data/       Test data
+tests/utils/      Routes and challenge description
+```
+
+## Getting started
+
+Requires Node.js 20 or higher.
+
+```bash
+git clone https://github.com/sdinonno/troop-challenge.git
+cd troop-challenge
+npm ci
+npx playwright install --with-deps
+```
+
+## Running the tests
+
+```bash
+npm test                           # all browsers
+npm test -- --project=chromium     # a single browser
+npm run test:staging               # use .env.staging
+npm run typecheck                  # TypeScript check
+npm run report                     # open the HTML report
+```
+
+## Configuration
+
+`BASE_URL` defaults to `https://the-internet.herokuapp.com`. To override it, copy `.env.example` to `.env.dev`, `.env.staging` or `.env.prod`.
+
+## Continuous integration
+
+GitHub Actions type checks and runs the suite on every push and pull request to `main`, and uploads the HTML report. A Slack notification is sent when the `SLACK_WEBHOOK_URL` secret is set.
