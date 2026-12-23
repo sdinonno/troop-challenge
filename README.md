@@ -21,6 +21,7 @@ Tests run on Chromium, Firefox and WebKit.
 ```
 tests/*.spec.ts   Test cases written as Given / When / Then steps
 tests/pages/      Page Object Model
+tests/fixtures.ts Playwright fixtures that create and open each page
 tests/data/       Test data
 tests/utils/      Routes and challenge description
 ```
