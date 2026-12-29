@@ -1,18 +1,10 @@
-import { expect, test } from '@playwright/test';
-import DynamicContentPage from './pages/dynamic-content-page';
+import { expect, test } from './fixtures';
 import urls from './utils/urls';
 
-let dynamicContentPage: DynamicContentPage;
 const params: string = '?with_content=static';
 
-test.beforeEach(async ({ page }) => {
-    await page.goto(`${urls.dynamicContent}`);
-    dynamicContentPage = new DynamicContentPage(page);
-    await expect(page).toHaveURL(`${urls.dynamicContent}`);
-})
-
 test.describe('Dynamic Content Handling', () => {
-    test('Validate that the content change after a reload', async ({ page }) => {
+    test('Validate that the content change after a reload', async ({ page, dynamicContentPage }) => {
         let firstImages: (string | null)[] = [];
         let firstParagraphs: string[] = [];
 
@@ -37,7 +29,7 @@ test.describe('Dynamic Content Handling', () => {
         
     })
 
-    test('Validate that some content become static using the link', async ({ page }) => {
+    test('Validate that some content become static using the link', async ({ page, dynamicContentPage }) => {
         let firstImages: (string | null)[] = [];
         let firstParagraphs: string[] = [];
         await test.step('Given I see the content', async () => {
@@ -67,7 +59,7 @@ test.describe('Dynamic Content Handling', () => {
         })
     })
 
-    test(`Validate that some content become static append the params ${params}`, async ({ page }) => {
+    test(`Validate that some content become static append the params ${params}`, async ({ page, dynamicContentPage }) => {
         let firstImages: (string | null)[] = [];
         let firstParagraphs: string[] = [];
         await test.step(`Given I navigate to the url with the parameters "${params}"`, async () => {

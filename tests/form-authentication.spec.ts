@@ -1,18 +1,9 @@
-import { expect, test } from '@playwright/test';
-import FormAuthenticationPage from './pages/form-authentication-page';
+import { expect, test } from './fixtures';
 import urls from './utils/urls';
 import credentials from './data/credentials';
 
-let formAuthenticationPage: FormAuthenticationPage;
-
 test.describe('Form Authentication', () => {
-    test.beforeEach(async ({ page }) => {
-        await page.goto(`${urls.formAuthentication}`);
-        formAuthenticationPage = new FormAuthenticationPage(page);
-        await expect(page).toHaveURL(`${urls.formAuthentication}`);
-    })
-
-    test('Validate authentication with valid credentials', async ({ page }) => {
+    test('Validate authentication with valid credentials', async ({ page, formAuthenticationPage }) => {
 
         await test.step('Given I can see the fields on the login page', async () => {
             await expect(formAuthenticationPage.usernameInput).toBeVisible();
@@ -32,7 +23,7 @@ test.describe('Form Authentication', () => {
     for(const {username, password, error} of credentials.invalid) {
         const field = error.includes("username") ? "username" : "password";
 
-        test(`Validate authentication with "${error}"`, async ({ page }) => {
+        test(`Validate authentication with "${error}"`, async ({ page, formAuthenticationPage }) => {
 
             await test.step('Given I can see the fields on the login page', async () => {
                 await expect(formAuthenticationPage.usernameInput).toBeVisible();
